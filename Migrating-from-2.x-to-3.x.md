@@ -1,5 +1,19 @@
 Starting with version 3.0.0 the library has a much better support for EPUB 3 books. Unfortunately, there are a few breaking changes between 2.x and 3.x version of the library due to the differences between EPUB 2 and EPUB 3.
 
+## Summary
+
+Feature / operation           |2.x                        |3.x
+------------------------------|---------------------------|----------------------------------------------------------
+EPUB 2 support                |full                       |partial
+EPUB 3 support                |full                       |almost full (excluding some very esoteric features)
+HTML content organization     |hierarchical               |linear
+Access HTML content           |`book.Chapters`            |`book.ReadingOrder`
+Determine the reading order   |`book.Chapters`            |`book.ReadingOrder`
+Table of contents / navigation|`book.Chapters`            |`book.Navigation`
+Navigation headers            |not applicable             |`EpubNavigationItem.Type == EpubNavigationItemType.HEADER`
+EPUB 2 navigation raw schema  |`EpubNavigation Navigation`|`Epub2Ncx Epub2Ncx`
+EPUB 3 navigation raw schema  |not applicable             |`Epub3NavDocument Epub3NavDocument`
+
 ## Reading order
 
 The main difference is the way to access the book content and to determine its reading order. Previously in order to print the whole text of the book you would write something like this:
@@ -90,4 +104,4 @@ EPUB 3 allows to have the headers in the table of contents. The headers are just
 
 ## Schema changes
 
-EPUB 2 uses the [NCX (Navigation Center eXtended) schema](http://www.idpf.org/epub/20/spec/OPF_2.0.1_draft.htm#Section2.4.1) based on the DAISY/NISO Standard to describe the table of contents. It has been deprecated in the EPUB 3 in favor of HTML 5 based [EPUB Navigation Document schema](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav) which is completely different from the EPUB 2 NCX. To reflect this change the `EpubSchema` now has two properties: `Epub2Ncx` and `Epub3NavDocument` for EPUB 2 and EPUB 3 schemas respectively. The differences of these schemas are abstracted in the common `EpubNavigationItem` class which is available through the `EpubBook.Navigation` property.
+EPUB 2 uses the [NCX (Navigation Center eXtended) schema](http://www.idpf.org/epub/20/spec/OPF_2.0.1_draft.htm#Section2.4.1) based on the DAISY/NISO Standard to describe the table of contents. It has been deprecated in the EPUB 3 in favor of HTML 5 based [EPUB Navigation Document schema](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav) which is completely different from the EPUB 2 NCX. To reflect this change the `EpubSchema` now has two properties: `Epub2Ncx` (previously named `Navigation`) and `Epub3NavDocument` for EPUB 2 and EPUB 3 schemas respectively. The differences of these schemas are abstracted in the common `EpubNavigationItem` class which is available through the `EpubBook.Navigation` property.

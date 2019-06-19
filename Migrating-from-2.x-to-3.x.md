@@ -4,8 +4,8 @@ Starting with version 3.0.0 the library has a much better support for EPUB 3 boo
 
 Feature / operation           |2.x                        |3.x
 ------------------------------|---------------------------|----------------------------------------------------------
-EPUB 2 support                |full                       |partial
-EPUB 3 support                |full                       |almost full (excluding some very esoteric features)
+EPUB 2 support                |full                       |full
+EPUB 3 support                |partial                    |almost full (excluding some very esoteric features)
 HTML content organization     |hierarchical               |linear
 Access HTML content           |`book.Chapters`            |`book.ReadingOrder`
 Determine the reading order   |`book.Chapters`            |`book.ReadingOrder`
